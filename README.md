@@ -13,7 +13,8 @@ my_projects/
 ├── calculator/
 ├── matrix_static/
 ├── matrix_dynamic/
-└── matrix_circus/
+├── matrix_circus/
+└── cat_grep
 ```
 
 ---
@@ -24,7 +25,7 @@ my_projects/
 Консольный калькулятор с четырьмя арифметическими операциями.
 
 **Технологии:** C, stdio.h  
-**Сборка:** `gcc calculator.c -o calculator`
+**Сборка:** `gcc -Wall -Wextra -Werror -std=c11 calculator.c -o calculator`
 
 ---
 
@@ -32,7 +33,7 @@ my_projects/
 Работа с двумерным массивом фиксированного размера (до 100x100). Ввод, вывод, поиск максимума.
 
 **Технологии:** C, статический массив  
-**Сборка:** `gcc find_max_static.c -o matrix_static`
+**Сборка:** `gcc -Wall -Wextra -Werror -std=c11 find_max_static.c -o matrix_static`
 
 ---
 
@@ -40,7 +41,7 @@ my_projects/
 Создание матрицы с динамическим выделением памяти (`malloc`, `calloc`, `free`). Автоматическое выравнивание столбцов.
 
 **Технологии:** C, динамическая память, math.h (log10)  
-**Сборка:** `gcc input_dynamic_flat.c -o matrix_dynamic -lm`
+**Сборка:** `gcc -Wall -Wextra -Werror -std=c11 input_dynamic_flat.c -o matrix_dynamic -lm`
 
 ---
 
@@ -52,14 +53,20 @@ my_projects/
 
 ---
 
+### cat_grep
+Проект из "программы" обучения в школе 21. Версии утилит cat и grep. 
+
+**Технологии:** C11, POSIX (getopt, regex.h, getline), Makefile  
+**Тесты:** сверка с busybox/GNU cat и grep, valgrind (чисто), clang-format (Google Style)  
+**Флаги:** cat — все (-b, -e, -E, -n, -s, -t, -T, -v); grep — -e, -i, -v, -c, -l, -n, -h, -s, -f, -o и парные комбинации  
+**Сборка:** Общий `make` в корневой папке. Персональные `make` в каждой папке. Цели: s21_cat/s21_grep (создаёт исполняемые файлы); test (запускает тесты); clean (удаляет исполняемые файлы); clean-test (удаляет файлы созданные тестами)
+
+---
+
 ## Сборка
 
 - Для проектов без Makefile используйте команды, указанные выше.
 - Для `matrix_circus` перейдите в папку и выполните `make`.
-- Все проекты компилируются с флагами `-Wall -Wextra -Werror -std=c11`.
 
 ---
 
-## Контакты
-
-- pchernyshov@mail.ru
