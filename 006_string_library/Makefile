@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -pedantic -std=c11
-OBJ = s21_strlen.o s21_memchr.o
+OBJ = s21_strlen.o s21_memchr.o s21_memcmp.o
 GCOV_OBJ = $(OBJ:.o=.gcov.o)	
 
 all: s21_string.a

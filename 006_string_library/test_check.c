@@ -4,6 +4,8 @@
 
 #include "s21_string.h"
 
+int sign(int x);
+
 // _____тесткейсы strlen_____
 START_TEST(test_strlen_hello_5) {
   ck_assert_int_eq(s21_strlen("hello"), strlen("hello"));
@@ -36,6 +38,38 @@ START_TEST(test_memchr_zero_byte) {
 }
 END_TEST
 
+// _____тесткейсы memcmp_____
+START_TEST(test_memcmp_hello_hello) {
+  char* s = "hello";
+  char* s2 = "hello";
+  ck_assert_int_eq(sign(s21_memcmp(s, s2, 5)), sign(memcmp(s, s2, 5)));
+}
+END_TEST
+START_TEST(test_memcmp_hello_help) {
+  char* s = "hello";
+  char* s2 = "help";
+  ck_assert_int_eq(sign(s21_memcmp(s, s2, 4)), sign(memcmp(s, s2, 4)));
+}
+END_TEST
+START_TEST(test_memcmp_help_hello) {
+  char* s = "help";
+  char* s2 = "hello";
+  ck_assert_int_eq(sign(s21_memcmp(s, s2, 4)), sign(memcmp(s, s2, 4)));
+}
+END_TEST
+START_TEST(test_memcmp_n_zero) {
+  char* s = "apple";
+  char* s2 = "banana";
+  ck_assert_int_eq(sign(s21_memcmp(s, s2, 0)), sign(memcmp(s, s2, 0)));
+}
+END_TEST
+START_TEST(test_memcmp_help_hello_n_3) {
+  char* s = "help";
+  char* s2 = "hello";
+  ck_assert_int_eq(sign(s21_memcmp(s, s2, 3)), sign(memcmp(s, s2, 3)));
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -47,9 +81,25 @@ int main(void) {
   tcase_add_test(tc, test_memchr_hello_o);
   tcase_add_test(tc, test_memchr_n_3);
   tcase_add_test(tc, test_memchr_zero_byte);
+  tcase_add_test(tc, test_memcmp_hello_hello);
+  tcase_add_test(tc, test_memcmp_hello_help);
+  tcase_add_test(tc, test_memcmp_help_hello);
+  tcase_add_test(tc, test_memcmp_n_zero);
+  tcase_add_test(tc, test_memcmp_help_hello_n_3);
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
   srunner_free(sr);
   return failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
+}
+
+int sign(int x) {
+  int rc = 0;
+  if (x < 0) {
+    rc = -1;
+  }
+  if (x > 0) {
+    rc = 1;
+  }
+  return rc;
 }
