@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -pedantic -std=c11
-OBJ = s21_strlen.o
+OBJ = s21_strlen.o s21_memchr.o
 GCOV_OBJ = $(OBJ:.o=.gcov.o)	
 
 all: s21_string.a
@@ -28,11 +28,11 @@ test_check_gcov: s21_string_gcov.a test_check.c
 	$(CC) $(CFLAGS) --coverage test_check.c s21_string_gcov.a $(shell pkg-config --cflags --libs check) -o test_check_gcov
 	./test_check_gcov
 
-test_report: test_check_gcov
+gcov_report: test_check_gcov
 	lcov --capture --directory . --output-file coverage.info
 	genhtml coverage.info --output-directory coverage_report
 
-print_report: test_report
+print_report: gcov_report
 	xdg-open coverage_report/index.html
 
 clean_report:
@@ -41,4 +41,4 @@ clean_report:
 
 fclean: clean clean_report
 
-.PHONY: all clean test test_report clean_report fclean print_report
+.PHONY: all clean test gcov_report clean_report fclean print_report

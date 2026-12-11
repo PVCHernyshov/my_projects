@@ -1,22 +1,52 @@
 #include <check.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "s21_string.h"
 
-START_TEST(test_strlen_hello_5) { ck_assert_int_eq(s21_strlen("hello"), 5); }
+// _____тесткейсы strlen_____
+START_TEST(test_strlen_hello_5) {
+  ck_assert_int_eq(s21_strlen("hello"), strlen("hello"));
+}
 END_TEST
-START_TEST(test_strlen_0) { ck_assert_int_eq(s21_strlen(""), 0); }
+START_TEST(test_strlen_0) { ck_assert_int_eq(s21_strlen(""), strlen("")); }
 END_TEST
-START_TEST(test_strlen__1) { ck_assert_int_eq(s21_strlen(" "), 1); }
+START_TEST(test_strlen__1) { ck_assert_int_eq(s21_strlen(" "), strlen(" ")); }
+END_TEST
+
+// _____тесткейсы memchr_____
+START_TEST(test_memchr_hello_h) {
+  char* s = "hello";
+  ck_assert_ptr_eq(s21_memchr(s, 'h', 5), memchr(s, 'h', 5));
+}
+END_TEST
+START_TEST(test_memchr_hello_o) {
+  char* s = "hello";
+  ck_assert_ptr_eq(s21_memchr(s, 'o', 5), memchr(s, 'o', 5));
+}
+END_TEST
+START_TEST(test_memchr_n_3) {
+  char* s = "hello";
+  ck_assert_ptr_eq(s21_memchr(s, 'o', 3), memchr(s, 'o', 3));
+}
+END_TEST
+START_TEST(test_memchr_zero_byte) {
+  char* s = "hello";
+  ck_assert_ptr_eq(s21_memchr(s, '\0', 6), memchr(s, '\0', 6));
+}
 END_TEST
 
 int main(void) {
-  Suite* s = suite_create("s21_strlen");
+  Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
   SRunner* sr = srunner_create(s);
   tcase_add_test(tc, test_strlen_hello_5);
   tcase_add_test(tc, test_strlen_0);
   tcase_add_test(tc, test_strlen__1);
+  tcase_add_test(tc, test_memchr_hello_h);
+  tcase_add_test(tc, test_memchr_hello_o);
+  tcase_add_test(tc, test_memchr_n_3);
+  tcase_add_test(tc, test_memchr_zero_byte);
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
