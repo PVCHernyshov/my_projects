@@ -1,0 +1,12 @@
+# мусор/временные файлы/артефакты
+*.o
+*.a
+*.gcda
+*.gcno
+*.c.gcov
+coverage.info
+coverage_report/
+test_check
+test_check_gcov
+s21_string.a
+s21_string_gcov.a

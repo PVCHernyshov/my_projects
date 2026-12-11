@@ -14,7 +14,8 @@ my_projects/
 ├── 002_matrix_static/
 ├── 003_matrix_dynamic/
 ├── 004_matrix_circus/
-└── 005_cat_grep/
+├── 005_cat_grep/
+└── 006_string_library/
 ```
 
 ---
@@ -60,6 +61,18 @@ my_projects/
 **Тесты:** сверка с busybox/GNU cat и grep, valgrind (чисто), clang-format (Google Style)  
 **Флаги:** cat — все (-b, -e, -E, -n, -s, -t, -T, -v); grep — -e, -i, -v, -c, -l, -n, -h, -s, -f, -o и парные комбинации  
 **Сборка:** Общий `make` в корневой папке. Персональные `make` в каждой папке. Цели: s21_cat/s21_grep (создаёт исполняемые файлы); test (запускает тесты); clean (удаляет исполняемые файлы); clean-test (удаляет файлы созданные тестами)
+
+---
+
+### 006_string_library
+Проект из программы обучения в школе 21. Собственная реализация библиотеки string.h
+(с частичной реализацией sprintf и sscanf).
+
+**Статус:** в работе.
+
+**Реализовано:** s21_strlen
+**Тесты:** Check, покрытие через gcov/lcov
+**Сборка:** make — библиотека; make test — тесты; make print_report — отчёт покрытия
 
 ---
 
