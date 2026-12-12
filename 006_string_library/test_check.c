@@ -6,67 +6,91 @@
 
 int sign(int x);
 
-// _____тесткейсы strlen_____
-START_TEST(test_strlen_hello_5) {
+// _____тесткейсы s21_strlen_____
+START_TEST(test_s21_strlen_hello_5) {
   ck_assert_int_eq(s21_strlen("hello"), strlen("hello"));
 }
 END_TEST
-START_TEST(test_strlen_0) { ck_assert_int_eq(s21_strlen(""), strlen("")); }
+START_TEST(test_s21_strlen_0) { ck_assert_int_eq(s21_strlen(""), strlen("")); }
 END_TEST
-START_TEST(test_strlen__1) { ck_assert_int_eq(s21_strlen(" "), strlen(" ")); }
+START_TEST(test_s21_strlen__1) {
+  ck_assert_int_eq(s21_strlen(" "), strlen(" "));
+}
 END_TEST
 
-// _____тесткейсы memchr_____
-START_TEST(test_memchr_hello_h) {
+// _____тесткейсы s21_memchr_____
+START_TEST(test_s21_memchr_hello_h) {
   char* s = "hello";
   ck_assert_ptr_eq(s21_memchr(s, 'h', 5), memchr(s, 'h', 5));
 }
 END_TEST
-START_TEST(test_memchr_hello_o) {
+START_TEST(test_s21_memchr_hello_o) {
   char* s = "hello";
   ck_assert_ptr_eq(s21_memchr(s, 'o', 5), memchr(s, 'o', 5));
 }
 END_TEST
-START_TEST(test_memchr_n_3) {
+START_TEST(test_s21_memchr_n_3) {
   char* s = "hello";
   ck_assert_ptr_eq(s21_memchr(s, 'o', 3), memchr(s, 'o', 3));
 }
 END_TEST
-START_TEST(test_memchr_zero_byte) {
+START_TEST(test_s21_memchr_zero_byte) {
   char* s = "hello";
   ck_assert_ptr_eq(s21_memchr(s, '\0', 6), memchr(s, '\0', 6));
 }
 END_TEST
 
-// _____тесткейсы memcmp_____
-START_TEST(test_memcmp_hello_hello) {
+// _____тесткейсы s21_memcmp_____
+START_TEST(test_s21_memcmp_hello_hello) {
   char* s = "hello";
   char* s2 = "hello";
   ck_assert_int_eq(sign(s21_memcmp(s, s2, 5)), sign(memcmp(s, s2, 5)));
 }
 END_TEST
-START_TEST(test_memcmp_hello_help) {
+START_TEST(test_s21_memcmp_hello_help) {
   char* s = "hello";
   char* s2 = "help";
   ck_assert_int_eq(sign(s21_memcmp(s, s2, 4)), sign(memcmp(s, s2, 4)));
 }
 END_TEST
-START_TEST(test_memcmp_help_hello) {
+START_TEST(test_s21_memcmp_help_hello) {
   char* s = "help";
   char* s2 = "hello";
   ck_assert_int_eq(sign(s21_memcmp(s, s2, 4)), sign(memcmp(s, s2, 4)));
 }
 END_TEST
-START_TEST(test_memcmp_n_zero) {
+START_TEST(test_s21_memcmp_n_zero) {
   char* s = "apple";
   char* s2 = "banana";
   ck_assert_int_eq(sign(s21_memcmp(s, s2, 0)), sign(memcmp(s, s2, 0)));
 }
 END_TEST
-START_TEST(test_memcmp_help_hello_n_3) {
+START_TEST(test_s21_memcmp_help_hello_n_3) {
   char* s = "help";
   char* s2 = "hello";
   ck_assert_int_eq(sign(s21_memcmp(s, s2, 3)), sign(memcmp(s, s2, 3)));
+}
+END_TEST
+
+// _____тесткейсы s21_memcpy_____
+START_TEST(test_s21_memcpy_hello) {
+  char* a = "hello";
+  char b[10];
+  char c[10];
+  ck_assert_int_eq(memcmp(s21_memcpy(b, a, 6), memcpy(c, a, 6), 6), 0);
+}
+END_TEST
+START_TEST(test_s21_memcpy_return_ptr) {
+  char* a = "hello";
+  char b[10];
+  ck_assert_ptr_eq(s21_memcpy(b, a, 6), b);
+}
+END_TEST
+START_TEST(test_s21_memcpy_he0llo) {
+  char a[] = {'h', 'e', '\0', 'l', 'l', 'o'};
+  char b[10];
+  char c[10];
+  ck_assert_int_eq(memcmp(s21_memcpy(b, a, 6), memcpy(c, a, 6), 6), 0);
 }
 END_TEST
 
@@ -74,18 +98,21 @@ int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
   SRunner* sr = srunner_create(s);
-  tcase_add_test(tc, test_strlen_hello_5);
-  tcase_add_test(tc, test_strlen_0);
-  tcase_add_test(tc, test_strlen__1);
-  tcase_add_test(tc, test_memchr_hello_h);
-  tcase_add_test(tc, test_memchr_hello_o);
-  tcase_add_test(tc, test_memchr_n_3);
-  tcase_add_test(tc, test_memchr_zero_byte);
-  tcase_add_test(tc, test_memcmp_hello_hello);
-  tcase_add_test(tc, test_memcmp_hello_help);
-  tcase_add_test(tc, test_memcmp_help_hello);
-  tcase_add_test(tc, test_memcmp_n_zero);
-  tcase_add_test(tc, test_memcmp_help_hello_n_3);
+  tcase_add_test(tc, test_s21_strlen_hello_5);
+  tcase_add_test(tc, test_s21_strlen_0);
+  tcase_add_test(tc, test_s21_strlen__1);
+  tcase_add_test(tc, test_s21_memchr_hello_h);
+  tcase_add_test(tc, test_s21_memchr_hello_o);
+  tcase_add_test(tc, test_s21_memchr_n_3);
+  tcase_add_test(tc, test_s21_memchr_zero_byte);
+  tcase_add_test(tc, test_s21_memcmp_hello_hello);
+  tcase_add_test(tc, test_s21_memcmp_hello_help);
+  tcase_add_test(tc, test_s21_memcmp_help_hello);
+  tcase_add_test(tc, test_s21_memcmp_n_zero);
+  tcase_add_test(tc, test_s21_memcmp_help_hello_n_3);
+  tcase_add_test(tc, test_s21_memcpy_hello);
+  tcase_add_test(tc, test_s21_memcpy_return_ptr);
+  tcase_add_test(tc, test_s21_memcpy_he0llo);
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
