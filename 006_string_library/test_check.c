@@ -94,6 +94,30 @@ START_TEST(test_s21_memcpy_he0llo) {
 }
 END_TEST
 
+// _____тесткейсы s21_memset_____
+START_TEST(test_S21_memset_d_in_hello_n_3) {
+  int c = 'd';
+  char s[] = "hello";
+  char s2[] = "hello";
+  ck_assert_int_eq(memcmp(s21_memset(s, c, 3), memset(s2, c, 3), 5), 0);
+}
+END_TEST
+START_TEST(test_S21_memset_d_in_hello_n_0) {
+  int c = 'd';
+  char s[] = "hello";
+  char s2[] = "hello";
+  s21_size n = 0;
+  ck_assert_int_eq(memcmp(s21_memset(s, c, n), memset(s2, c, n), 5), 0);
+}
+END_TEST
+START_TEST(test_S21_memset___in_hello_n_5) {
+  int c = ' ';
+  char s[] = "hello";
+  char s2[] = "hello";
+  ck_assert_int_eq(memcmp(s21_memset(s, c, 5), memset(s2, c, 5), 5), 0);
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -113,6 +137,9 @@ int main(void) {
   tcase_add_test(tc, test_s21_memcpy_hello);
   tcase_add_test(tc, test_s21_memcpy_return_ptr);
   tcase_add_test(tc, test_s21_memcpy_he0llo);
+  tcase_add_test(tc, test_S21_memset_d_in_hello_n_3);
+  tcase_add_test(tc, test_S21_memset_d_in_hello_n_0);
+  tcase_add_test(tc, test_S21_memset___in_hello_n_5);
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
