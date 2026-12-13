@@ -145,19 +145,19 @@ START_TEST(test_s21_strncat_n_zero) {
 END_TEST
 
 // _____тесткейсы s21_strchr_____
-START_TEST(test_s21_strсhr_hello_l) {
+START_TEST(test_s21_strchr_hello_l) {
   char* s = "hello";
   int c = 'l';
   ck_assert_ptr_eq(s21_strchr(s, c), strchr(s, c));
 }
 END_TEST
-START_TEST(test_s21_strсhr_hello_v) {
+START_TEST(test_s21_strchr_hello_v) {
   char* s = "hello";
   int c = 'v';
   ck_assert_ptr_eq(s21_strchr(s, c), strchr(s, c));
 }
 END_TEST
-START_TEST(test_s21_strсhr_hello_terminator_0) {
+START_TEST(test_s21_strchr_hello_terminator_0) {
   char* s = "hello";
   int c = '\0';
   ck_assert_ptr_eq(s21_strchr(s, c), strchr(s, c));
@@ -190,9 +190,9 @@ int main(void) {
   tcase_add_test(tc, test_s21_strncat_hello_world_n_6);
   tcase_add_test(tc, test_s21_strncat_short_ab_n_5);
   tcase_add_test(tc, test_s21_strncat_n_zero);
-  tcase_add_test(tc, test_s21_strсhr_hello_l);
-  tcase_add_test(tc, test_s21_strсhr_hello_v);
-  tcase_add_test(tc, test_s21_strсhr_hello_terminator_0);
+  tcase_add_test(tc, test_s21_strchr_hello_l);
+  tcase_add_test(tc, test_s21_strchr_hello_v);
+  tcase_add_test(tc, test_s21_strchr_hello_terminator_0);
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
