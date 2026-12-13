@@ -164,6 +164,32 @@ START_TEST(test_s21_strchr_hello_terminator_0) {
 }
 END_TEST
 
+// _____тесткейсы s21_strncmp_____
+START_TEST(test_s21_strncmp_hello_hello) {
+  char* s = "hello";
+  char* s2 = "hello";
+  ck_assert_int_eq(sign(s21_strncmp(s, s2, 5)), sign(strncmp(s, s2, 5)));
+}
+END_TEST
+START_TEST(test_s21_strncmp_hello_help) {
+  char* s = "hello";
+  char* s2 = "help";
+  ck_assert_int_eq(sign(s21_strncmp(s, s2, 5)), sign(strncmp(s, s2, 5)));
+}
+END_TEST
+START_TEST(test_s21_strncmp_hello_hello_n_10) {
+  char* s = "hello";
+  char* s2 = "hello";
+  ck_assert_int_eq(sign(s21_strncmp(s, s2, 10)), sign(strncmp(s, s2, 10)));
+}
+END_TEST
+START_TEST(test_s21_strncmp_hello_banana_n_0) {
+  char* s = "hello";
+  char* s2 = "banana";
+  ck_assert_int_eq(sign(s21_strncmp(s, s2, 0)), sign(strncmp(s, s2, 0)));
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -172,27 +198,39 @@ int main(void) {
   tcase_add_test(tc, test_s21_strlen_0);
   tcase_add_test(tc, test_s21_strlen__1);
   tcase_add_test(tc, test_s21_strlen_hel_0_lo);
+
   tcase_add_test(tc, test_s21_memchr_hello_h);
   tcase_add_test(tc, test_s21_memchr_hello_o);
   tcase_add_test(tc, test_s21_memchr_n_3);
   tcase_add_test(tc, test_s21_memchr_zero_byte);
+
   tcase_add_test(tc, test_s21_memcmp_hello_hello);
   tcase_add_test(tc, test_s21_memcmp_hello_help);
   tcase_add_test(tc, test_s21_memcmp_help_hello);
   tcase_add_test(tc, test_s21_memcmp_n_zero);
   tcase_add_test(tc, test_s21_memcmp_help_hello_n_3);
+
   tcase_add_test(tc, test_s21_memcpy_hello);
   tcase_add_test(tc, test_s21_memcpy_return_ptr);
   tcase_add_test(tc, test_s21_memcpy_he0llo);
+
   tcase_add_test(tc, test_S21_memset_d_in_hello_n_3);
   tcase_add_test(tc, test_S21_memset_d_in_hello_n_0);
   tcase_add_test(tc, test_S21_memset___in_hello_n_5);
+
   tcase_add_test(tc, test_s21_strncat_hello_world_n_6);
   tcase_add_test(tc, test_s21_strncat_short_ab_n_5);
   tcase_add_test(tc, test_s21_strncat_n_zero);
+
   tcase_add_test(tc, test_s21_strchr_hello_l);
   tcase_add_test(tc, test_s21_strchr_hello_v);
   tcase_add_test(tc, test_s21_strchr_hello_terminator_0);
+
+  tcase_add_test(tc, test_s21_strncmp_hello_hello);
+  tcase_add_test(tc, test_s21_strncmp_hello_help);
+  tcase_add_test(tc, test_s21_strncmp_hello_hello_n_10);
+  tcase_add_test(tc, test_s21_strncmp_hello_banana_n_0);
+
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
