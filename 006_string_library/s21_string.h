@@ -12,5 +12,6 @@ void* s21_memset(void* str, int c, s21_size n);
 char* s21_strncat(char* dest, const char* src, s21_size n);
 char* s21_strchr(const char* str, int c);
 int s21_strncmp(const char* str1, const char* str2, s21_size n);
+char* s21_strncpy(char* dest, const char* src, s21_size n);
 
 #endif
