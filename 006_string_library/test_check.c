@@ -214,6 +214,26 @@ START_TEST(test_s21_strncpy_hello_n_0) {
 }
 END_TEST
 
+// _____тесткейсы s21_strcspn_____
+START_TEST(test_s21_strcspn_hello__) {
+  char* s = "hello";
+  char* s2 = "";
+  ck_assert_int_eq(s21_strcspn(s, s2), strcspn(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strcspn_hello_apple_) {
+  char* s = "hello";
+  char* s2 = "apple";
+  ck_assert_int_eq(s21_strcspn(s, s2), strcspn(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strcspn___apple_) {
+  char* s = "";
+  char* s2 = "apple";
+  ck_assert_int_eq(s21_strcspn(s, s2), strcspn(s, s2));
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -258,6 +278,10 @@ int main(void) {
   tcase_add_test(tc, test_s21_strncpy_hello_n_10);
   tcase_add_test(tc, test_s21_strncpy_hello_n_4);
   tcase_add_test(tc, test_s21_strncpy_hello_n_0);
+
+  tcase_add_test(tc, test_s21_strcspn_hello__);
+  tcase_add_test(tc, test_s21_strcspn_hello_apple_);
+  tcase_add_test(tc, test_s21_strcspn___apple_);
 
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
