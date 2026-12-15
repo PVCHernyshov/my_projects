@@ -10,3 +10,6 @@ test_check
 test_check_gcov
 s21_string.a
 s21_string_gcov.a
+
+# настройки code
+.vscode
