@@ -11,7 +11,8 @@ OBJ = s21_strlen.o \
 	  s21_strncpy.o \
 	  s21_strcspn.o \
 	  s21_strerror.o \
-	  s21_strpbrk.o
+	  s21_strpbrk.o \
+	  s21_strrchr.o
 GCOV_OBJ = $(OBJ:.o=.gcov.o)	
 
 all: s21_string.a

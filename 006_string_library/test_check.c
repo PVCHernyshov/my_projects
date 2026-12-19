@@ -268,6 +268,26 @@ START_TEST(test_s21_strpbrk_hello___) {
 }
 END_TEST
 
+// _____тесткейсы s21_strrchr_____
+START_TEST(test_s21_strrchr_hello_l) {
+  char* s = "hello";
+  int c = 'l';
+  ck_assert_ptr_eq(s21_strrchr(s, c), strrchr(s, c));
+}
+END_TEST
+START_TEST(test_s21_strrchr_hello_0) {
+  char* s = "hello";
+  int c = '\0';
+  ck_assert_ptr_eq(s21_strrchr(s, c), strrchr(s, c));
+}
+END_TEST
+START_TEST(test_s21_strrchr_hello_z) {
+  char* s = "hello";
+  int c = 'z';
+  ck_assert_ptr_eq(s21_strrchr(s, c), strrchr(s, c));
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -324,6 +344,10 @@ int main(void) {
   tcase_add_test(tc, test_s21_strpbrk_hello_world);
   tcase_add_test(tc, test_s21_strpbrk___world);
   tcase_add_test(tc, test_s21_strpbrk_hello___);
+
+  tcase_add_test(tc, test_s21_strrchr_hello_l);
+  tcase_add_test(tc, test_s21_strrchr_hello_0);
+  tcase_add_test(tc, test_s21_strrchr_hello_z);
 
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
