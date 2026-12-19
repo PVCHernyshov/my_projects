@@ -17,5 +17,6 @@ char* s21_strerror(int errnum);
 s21_size s21_strlen(const char* c);
 char* s21_strpbrk(const char* str1, const char* str2);
 char* s21_strrchr(const char* str, int c);
+char* s21_strstr(const char* haystack, const char* needle);
 
 #endif

@@ -17,7 +17,7 @@ START_TEST(test_s21_strlen__1) {
   ck_assert_int_eq(s21_strlen(" "), strlen(" "));
 }
 END_TEST
-START_TEST(test_s21_strlen_hel_0_lo) {
+START_TEST(test_s21_strlen_hel_0_lo_3) {
   char* s = "hel\0lo";
   ck_assert_int_eq(s21_strlen(s), strlen(s));
 }
@@ -288,6 +288,26 @@ START_TEST(test_s21_strrchr_hello_z) {
 }
 END_TEST
 
+// _____тесткейсы s21_strstr_____
+START_TEST(test_s21_strstr_hello_ell) {
+  char* s = "hello";
+  char* s2 = "ell";
+  ck_assert_ptr_eq(s21_strstr(s, s2), strstr(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strstr_ell_hello) {
+  char* s = "ell";
+  char* s2 = "hello";
+  ck_assert_ptr_eq(s21_strstr(s, s2), strstr(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strstr_hello) {
+  char* s = "hello";
+  char* s2 = "";
+  ck_assert_ptr_eq(s21_strstr(s, s2), strstr(s, s2));
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -295,7 +315,7 @@ int main(void) {
   tcase_add_test(tc, test_s21_strlen_hello_5);
   tcase_add_test(tc, test_s21_strlen_0);
   tcase_add_test(tc, test_s21_strlen__1);
-  tcase_add_test(tc, test_s21_strlen_hel_0_lo);
+  tcase_add_test(tc, test_s21_strlen_hel_0_lo_3);
 
   tcase_add_test(tc, test_s21_memchr_hello_h);
   tcase_add_test(tc, test_s21_memchr_hello_o);
@@ -348,6 +368,10 @@ int main(void) {
   tcase_add_test(tc, test_s21_strrchr_hello_l);
   tcase_add_test(tc, test_s21_strrchr_hello_0);
   tcase_add_test(tc, test_s21_strrchr_hello_z);
+
+  tcase_add_test(tc, test_s21_strstr_hello_ell);
+  tcase_add_test(tc, test_s21_strstr_ell_hello);
+  tcase_add_test(tc, test_s21_strstr_hello);
 
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
