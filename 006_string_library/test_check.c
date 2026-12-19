@@ -236,15 +236,35 @@ END_TEST
 
 // _____тесткейсы s21_strerror_____
 START_TEST(test_s21_strerror_errno_5) {
-  ck_assert_int_eq(strncmp(s21_strerror(5), strerror(5), 50), 0);
+  ck_assert_int_eq(strcmp(s21_strerror(5), strerror(5)), 0);
 }
 END_TEST
 START_TEST(test_s21_strerror_errno_258) {
-  ck_assert_int_eq(strncmp(s21_strerror(258), strerror(258), 50), 0);
+  ck_assert_int_eq(strcmp(s21_strerror(258), strerror(258)), 0);
 }
 END_TEST
 START_TEST(test_s21_strerror_errno_minus_5) {
-  ck_assert_int_eq(strncmp(s21_strerror(-5), strerror(-5), 50), 0);
+  ck_assert_int_eq(strcmp(s21_strerror(-5), strerror(-5)), 0);
+}
+END_TEST
+
+// _____тесткейсы s21_strpbrk_____
+START_TEST(test_s21_strpbrk_hello_world) {
+  char* s = "hello";
+  char* s2 = "world";
+  ck_assert_ptr_eq(s21_strpbrk(s, s2), strpbrk(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strpbrk___world) {
+  char* s = "";
+  char* s2 = "world";
+  ck_assert_ptr_eq(s21_strpbrk(s, s2), strpbrk(s, s2));
+}
+END_TEST
+START_TEST(test_s21_strpbrk_hello___) {
+  char* s = "hello";
+  char* s2 = "";
+  ck_assert_ptr_eq(s21_strpbrk(s, s2), strpbrk(s, s2));
 }
 END_TEST
 
@@ -300,6 +320,10 @@ int main(void) {
   tcase_add_test(tc, test_s21_strerror_errno_5);
   tcase_add_test(tc, test_s21_strerror_errno_258);
   tcase_add_test(tc, test_s21_strerror_errno_minus_5);
+
+  tcase_add_test(tc, test_s21_strpbrk_hello_world);
+  tcase_add_test(tc, test_s21_strpbrk___world);
+  tcase_add_test(tc, test_s21_strpbrk_hello___);
 
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
