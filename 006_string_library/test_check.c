@@ -4,7 +4,7 @@
 
 #include "s21_string.h"
 
-int sign(int x);
+static int sign(int x);
 
 // _____тесткейсы s21_strlen_____
 START_TEST(test_s21_strlen_hello_5) {
@@ -308,6 +308,45 @@ START_TEST(test_s21_strstr_hello) {
 }
 END_TEST
 
+// _____тесткейсы s21_strtok_____
+START_TEST(test_s21_strtok_basic) {
+  char str_s21[] = "hello,world,foo,bar";
+  char str_std[] = "hello,world,foo,bar";
+  char delim[] = ",";
+  char* token_s21 = s21_strtok(str_s21, delim);
+  char* token_std = strtok(str_std, delim);
+  while (token_s21 != S21_NULL && token_std != NULL) {
+    ck_assert_str_eq(token_s21, token_std);
+    token_s21 = s21_strtok(S21_NULL, delim);
+    token_std = strtok(NULL, delim);
+  }
+  ck_assert_ptr_eq(token_s21, token_std);
+}
+END_TEST
+START_TEST(test_s21_strtok_multiple_delims) {
+  char str_s21[] = "   hello   world  ";
+  char str_std[] = "   hello   world  ";
+  char delim[] = " ";
+  char* t1 = s21_strtok(str_s21, delim);
+  char* t2 = strtok(str_std, delim);
+  while (t1 != S21_NULL && t2 != NULL) {
+    ck_assert_str_eq(t1, t2);
+    t1 = s21_strtok(S21_NULL, delim);
+    t2 = strtok(NULL, delim);
+  }
+  ck_assert_ptr_eq(t1, t2);
+}
+END_TEST
+START_TEST(test_s21_strtok_only_delims) {
+  char str_s21[] = ",,,";
+  char str_std[] = ",,,";
+  char delim[] = ",";
+  char* t1 = s21_strtok(str_s21, delim);
+  char* t2 = strtok(str_std, delim);
+  ck_assert_ptr_eq(t1, t2);
+}
+END_TEST
+
 int main(void) {
   Suite* s = suite_create("s21_string");
   TCase* tc = tcase_create("basic");
@@ -373,6 +412,10 @@ int main(void) {
   tcase_add_test(tc, test_s21_strstr_ell_hello);
   tcase_add_test(tc, test_s21_strstr_hello);
 
+  tcase_add_test(tc, test_s21_strtok_basic);
+  tcase_add_test(tc, test_s21_strtok_multiple_delims);
+  tcase_add_test(tc, test_s21_strtok_only_delims);
+
   suite_add_tcase(s, tc);
   srunner_run_all(sr, CK_NORMAL);
   int failed = srunner_ntests_failed(sr);
@@ -380,7 +423,7 @@ int main(void) {
   return failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
 
-int sign(int x) {
+static int sign(int x) {
   int rc = 0;
   if (x < 0) {
     rc = -1;
