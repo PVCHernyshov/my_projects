@@ -5,11 +5,11 @@
 static bool search_signs(char c, const char* delim);
 
 char* s21_strtok(char* str, const char* delim) {
-  static char* ptr = S21_NULL;
+  static char* ptr_start = S21_NULL;
   char* token_start;
 
   if (str == S21_NULL) {
-    str = ptr;
+    str = ptr_start;
   }
 
   if (str == S21_NULL || *str == '\0') {
@@ -32,9 +32,9 @@ char* s21_strtok(char* str, const char* delim) {
 
   if (*str != '\0') {
     *str = '\0';
-    ptr = str + 1;
+    ptr_start = str + 1;
   } else {
-    ptr = str;
+    ptr_start = str;
   }
 
   return token_start;
