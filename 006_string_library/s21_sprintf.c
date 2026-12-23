@@ -59,6 +59,9 @@ int s21_sprintf(char* buffer, const char* format, ...) {
       switch (*format) {
         case 's': {
           char* str = va_arg(args, char*);
+          if (str == S21_NULL) {
+            str = "(null)";
+          }
           while (*str != '\0') {
             *buffer++ = *str++;
             len++;
