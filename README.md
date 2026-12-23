@@ -65,14 +65,13 @@ my_projects/
 ---
 
 ### 006_string_library
-Проект из программы обучения в школе 21. Собственная реализация библиотеки string.h
-(с частичной реализацией sprintf и sscanf).
+Проект из программы обучения в школе 21. Собственная реализация библиотеки string.h с частичной реализацией функций sprintf и sscanf.  
 
-**Статус:** в работе.
-
-**Реализовано:** s21_strlen
-**Тесты:** Check, покрытие через gcov/lcov
-**Сборка:** make — библиотека; make test — тесты; make print_report — отчёт покрытия
+**Статус:** в работе.  
+**Реализовано:** s21_strlen, s21_memchr, s21_memcmp, s21_memcpy, s21_memset, s21_strncat, s21_strchr, s21_strncmp, s21_strncpy, s21_strcspn, s21_strerror, s21_strpbrk, s21_strrchr, s21_strstr, s21_strtok  
+**Частичная реализация** s21_sprintf:  
+**Тесты:** Check, покрытие через gcov/lcov  
+**Сборка:** make — библиотека; make test — тесты; make print_report — отчёт покрытия; make clean - удаление объектных файлов; make fclean - полная очистка от артефактов.  
 
 ---
 

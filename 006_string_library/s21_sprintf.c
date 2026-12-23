@@ -1,6 +1,20 @@
 #include <stdarg.h>
+#include <stdbool.h>
 
 #include "s21_string.h"
+
+typedef struct {
+  bool plus;
+  bool minus;
+  bool space;
+  bool zero;
+  bool hash;
+  bool h;
+  bool l;
+  bool L;
+  int width;
+  int precision;
+} Flags;
 
 int s21_sprintf(char* buffer, const char* format, ...) {
   va_list args;
@@ -8,7 +22,40 @@ int s21_sprintf(char* buffer, const char* format, ...) {
   int len = 0;
   while (*format != '\0') {
     if (*format == '%') {
+      Flags flags = {false};
+      flags.width = 0;
+      flags.precision = -1;
       format++;
+      while (*format == '-' || *format == '+' || *format == ' ' ||
+             *format == '0' || *format == '#') {
+        switch (*format) {
+          case '-': {
+            flags.minus = true;
+          } break;
+          case '+': {
+            flags.plus = true;
+          } break;
+          case ' ': {
+            flags.space = true;
+          } break;
+          case '0': {
+            flags.zero = true;
+          } break;
+          case '#': {
+            flags.hash = true;
+          } break;
+        }
+        format++;
+      }
+      while (*format >= '0' && *format <= '9') {
+        flags.width = flags.width * 10 + (*format - '0');
+        format++;
+      }
+      if (*format == '*') {
+        flags.width = va_arg(args, int);
+        format++;
+      }
+
       switch (*format) {
         case 's': {
           char* str = va_arg(args, char*);
@@ -78,9 +125,12 @@ int s21_sprintf(char* buffer, const char* format, ...) {
           format++;
           continue;
         }
-
-        default:
-          break;
+        case '%': {
+          *buffer++ = '%';
+          len++;
+          format++;
+          continue;
+        }
       }
     }
     *buffer++ = *format++;
